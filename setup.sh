@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Provide fallback fonts for Tailwind CSS projects in agent-browser screenshots.
-sudo apt install -y fonts-noto-core
-
 # Install the latest Node.js LTS release.
 export PATH="$HOME/.local/bin:$PATH"
 NODE_ENV="$HOME/node"
@@ -21,12 +18,6 @@ hash -r
 node --version
 npm --version
 
-# Install agent-browser and expose it outside the Node environment.
-npm install --global agent-browser@0.43.0
-ln -sfn "$HOME/node/bin/agent-browser" "$HOME/.local/bin/agent-browser"
-hash -r
-agent-browser --version
-
 # Install pnpm and Bun as standalone executables.
 curl --retry 5 --retry-all-errors -fsSL https://get.pnpm.io/install.sh | sh -
 curl --retry 5 --retry-all-errors -fsSL https://bun.com/install | bash
@@ -40,12 +31,26 @@ pnpm --version
 bun --version
 
 # Install Pi extensions.
-pi install npm:@goofansu/pi-web
 pi install npm:@goofansu/pi-stuff
+pi install npm:@goofansu/pi-web
 
 # Install Pi skills.
 npx --yes skills add mattpocock/skills/skills/engineering -a pi -g -y
 npx --yes skills add mattpocock/skills/skills/productivity -a pi -g -y
 npx --yes skills add mitsuhiko/agent-stuff -s librarian -a pi -g -y
+
+# Provide fallback fonts for Tailwind CSS projects in agent-browser screenshots.
+sudo apt install -y fonts-noto-core
+
+# Install agent-browser and expose it outside the Node environment.
+npm install --global agent-browser@latest
+ln -sfn "$HOME/node/bin/agent-browser" "$HOME/.local/bin/agent-browser"
+hash -r
+agent-browser --version
+
+# Install Rex and enable its server with socket activation and persistence after
+# logout. Clients connect over SSH; no Tailscale or public API listener is needed.
+curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh
+rex server install
 
 printf '%s\n' 'Setup complete.'
