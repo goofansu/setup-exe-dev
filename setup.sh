@@ -48,9 +48,7 @@ ln -sfn "$HOME/node/bin/agent-browser" "$HOME/.local/bin/agent-browser"
 hash -r
 agent-browser --version
 
-# Install Rex and enable its server with socket activation and persistence after
-# logout. Clients connect over SSH; no Tailscale or public API listener is needed.
+# Install Rex. Configure its server manually after connecting over SSH.
 curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh
-rex server install
 
 printf '%s\n' 'Setup complete.'
