@@ -18,6 +18,10 @@ hash -r
 node --version
 npm --version
 
+# Use exe.dev LLM integrations by default on new VMs.
+mkdir -p "$HOME/.pi/agent"
+printf '%s\n' '{"version":1,"useExeIntegration":true}' > "$HOME/.pi/agent/exe-dev-llm-integration.json"
+
 # Install Pi packages.
 pi install npm:@goofansu/pi-stuff
 pi install npm:@goofansu/pi-web
