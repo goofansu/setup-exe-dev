@@ -29,5 +29,6 @@ pi install npm:@goofansu/pi-web
 # Install Pi skills.
 npx --yes skills add https://github.com/mattpocock/skills/tree/v1.3.2/skills/engineering -a pi -g -y
 npx --yes skills add https://github.com/mattpocock/skills/tree/v1.3.2/skills/productivity -a pi -g -y
+npx --yes skills add mitsuhiko/agent-stuff -s librarian -a pi -g -y
 
 printf '%s\n' 'Setup complete.'
